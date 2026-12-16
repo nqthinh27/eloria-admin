@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { cn } from '@/lib/utils'
+import { SEARCH_DEBOUNCE_MS } from '@/lib/search'
 import { Input } from '@/components/ui/input'
 
 /**
@@ -38,14 +39,52 @@ export function DataTableToolbar({
 }) {
     const { t } = useTranslation('common')
 
+    /*
+     * Ô nhập giữ giá trị **cục bộ** để gõ mượt; chỉ báo ra ngoài (⇒ gọi API) sau khi người dùng
+     * ngừng gõ `SEARCH_DEBOUNCE_MS`, hoặc ngay khi nhấn Enter. Màn cha đổi `searchValue` từ bên
+     * ngoài (vd. nút "Xoá bộ lọc") thì ô nhập đồng bộ theo.
+     */
+    const [draft, setDraft] = useState(searchValue)
+    const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+    const emitted = useRef(searchValue)
+    const onChangeRef = useRef(onSearchChange)
+    useEffect(() => {
+        onChangeRef.current = onSearchChange
+    })
+
+    useEffect(() => {
+        if (searchValue !== emitted.current) {
+            emitted.current = searchValue
+            clearTimeout(timer.current)
+            setDraft(searchValue)
+        }
+    }, [searchValue])
+
+    useEffect(() => () => clearTimeout(timer.current), [])
+
+    const flush = (value: string) => {
+        clearTimeout(timer.current)
+        if (value === emitted.current) return
+        emitted.current = value
+        onChangeRef.current(value)
+    }
+
     return (
         <div className={cn('flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between', className)}>
             <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
                 <div className="relative w-full sm:max-w-xs">
                     <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
                     <Input
-                        value={searchValue}
-                        onChange={(e) => onSearchChange(e.target.value)}
+                        value={draft}
+                        onChange={(e) => {
+                            const value = e.target.value
+                            setDraft(value)
+                            clearTimeout(timer.current)
+                            timer.current = setTimeout(() => flush(value), SEARCH_DEBOUNCE_MS)
+                        }}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter') flush(draft)
+                        }}
                         placeholder={searchPlaceholder ?? t('dataTable.searchPlaceholder')}
                         aria-label={searchPlaceholder ?? t('dataTable.searchPlaceholder')}
                         className="pl-9"

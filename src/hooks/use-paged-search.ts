@@ -1,3 +1,4 @@
+import { SEARCH_DEBOUNCE_MS } from '@/lib/search'
 import { useCallback, useEffect, useRef, useState, type UIEvent } from 'react'
 
 /** Kết quả một trang do `loadPage` trả về. */
@@ -49,7 +50,7 @@ export function usePagedSearch<T>({
     enabled = true,
     minChars = 0,
     pageSize = 10,
-    debounceMs = 300,
+    debounceMs = SEARCH_DEBOUNCE_MS,
 }: Options<T>) {
     const [items, setItems] = useState<T[]>([])
     const [total, setTotal] = useState(0)
