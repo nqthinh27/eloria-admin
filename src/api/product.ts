@@ -205,6 +205,11 @@ export const brandApi = {
         return search<BaseListResStatus<Brand>>('/brand/search', body, pagination, { signal })
     },
 
+    /** `[STAFF] GET /brand/{id}`. */
+    getById(id: string) {
+        return apiClient.get<Brand>(`/brand/${id}`)
+    },
+
     /** `[SUPER_ADMIN] POST /brand` — backend chuẩn hoá `code` (bỏ khoảng trắng, IN HOA); trùng ⇒ `error.brand.codeExisted`. */
     create(payload: BrandPayload) {
         return apiClient.post<Brand>('/brand', payload)

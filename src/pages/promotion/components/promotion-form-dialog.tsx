@@ -39,6 +39,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { MoneyInput } from '@/components/money-input'
 import { DateInput } from '@/components/date-input'
+import { PromotionTargetSelect } from './promotion-target-select'
 import { ClearableSelect } from '@/components/clearable-select'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
@@ -164,10 +165,8 @@ type PromotionFormDialogProps = {
  * Dialog tạo/sửa khuyến mại — mockup `16-khuyen-mai.png` chỉ vẽ nút "Tạo khuyến mại", không vẽ
  * form ⇒ dựng theo pattern form chuẩn của repo (CONVENTIONS mục 6.2).
  *
- * ⚠️ **Không có ô nhập `targetId` dạng chọn sẵn**: backend nhận id thô cho 4 phạm vi
- * (PRODUCT/CATEGORY/BRAND/SKU) nhưng **không có API tra cứu chung** — mỗi phạm vi một endpoint
- * khác nhau. Bản này để ô nhập id trực tiếp và mặc định phạm vi `ALL` (dùng được ngay);
- * bộ chọn theo từng phạm vi là việc của lần cải tiến sau, xem PLAN Phase 14 "phần chưa làm".
+ * **Đối tượng áp dụng** (`targetId`): backend nhận id thô cho 4 phạm vi (PRODUCT/CATEGORY/BRAND/SKU)
+ * và không có API tra cứu chung ⇒ `PromotionTargetSelect` đổi nguồn tra theo `target`.
  */
 export function PromotionFormDialog({
     open,
@@ -431,7 +430,11 @@ export function PromotionFormDialog({
                                             </FormLabel>
                                             <Select
                                                 value={field.value}
-                                                onValueChange={field.onChange}>
+                                                onValueChange={(next) => {
+                                                    field.onChange(next)
+                                                    /* Id của phạm vi cũ vô nghĩa với phạm vi mới ⇒ xoá để chọn lại. */
+                                                    form.setValue('targetId', '', { shouldValidate: false })
+                                                }}>
                                                 <FormControl>
                                                     <SelectTrigger className="w-full">
                                                         <SelectValue />
@@ -464,11 +467,13 @@ export function PromotionFormDialog({
                                                     <span className="text-destructive">*</span>
                                                 </FormLabel>
                                                 <FormControl>
-                                                    <Input
-                                                        {...field}
-                                                        placeholder={t(
-                                                            'promotion.form.targetIdPlaceholder',
-                                                        )}
+                                                    {/* `key` ⇒ đổi phạm vi là bỏ nhãn đã nhớ của phạm vi cũ. */}
+                                                    <PromotionTargetSelect
+                                                        key={selectedTarget}
+                                                        target={selectedTarget}
+                                                        value={field.value}
+                                                        onChange={field.onChange}
+                                                        disabled={isSubmitting}
                                                     />
                                                 </FormControl>
                                                 <FormMessage />
