@@ -24,6 +24,7 @@ export default {
         posts: 'Bài viết',
         banners: 'Banner trang chủ',
         aboutPage: 'Về chúng tôi',
+        reviews: 'Bình luận',
         inventory: 'Kho hàng',
         promotions: 'Khuyến mại',
     },

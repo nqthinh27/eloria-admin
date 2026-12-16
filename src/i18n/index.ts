@@ -22,6 +22,7 @@ import viStoreSettings from './locales/vi/storeSettings'
 import viPost from './locales/vi/post'
 import viBanner from './locales/vi/banner'
 import viAboutPage from './locales/vi/aboutPage'
+import viReview from './locales/vi/review'
 import enCommon from './locales/en/common'
 import enErrors from './locales/en/errors'
 import enAuth from './locales/en/auth'
@@ -42,6 +43,7 @@ import enStoreSettings from './locales/en/storeSettings'
 import enPost from './locales/en/post'
 import enBanner from './locales/en/banner'
 import enAboutPage from './locales/en/aboutPage'
+import enReview from './locales/en/review'
 
 export const SUPPORTED_LANGUAGES = ['vi', 'en'] as const
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]
@@ -73,6 +75,7 @@ const resources = {
         post: viPost,
         banner: viBanner,
         aboutPage: viAboutPage,
+        review: viReview,
     },
     en: {
         common: enCommon,
@@ -95,6 +98,7 @@ const resources = {
         post: enPost,
         banner: enBanner,
         aboutPage: enAboutPage,
+        review: enReview,
     },
 }
 
@@ -134,6 +138,7 @@ i18n
             'post',
             'banner',
             'aboutPage',
+            'review',
         ],
         defaultNS: 'common',
         /*

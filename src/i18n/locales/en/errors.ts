@@ -149,6 +149,14 @@ export default {
             stockAlreadyReceived: 'Stock for this request has already been received.',
             conditionRequired: 'Every returned line needs a condition (resalable / defective).',
         },
+        /** Product reviews — subKeys from the API contract (raised when a customer submits). */
+        review: {
+            notEligible: 'This order is not eligible for a review of this product.',
+            alreadyReviewed: 'This product has already been reviewed for this order.',
+            tooManyFiles: 'You can attach up to 5 photos or videos.',
+            videoTooLong: 'Videos must be 10 seconds or shorter.',
+            notExisted: 'This review does not exist.',
+        },
         stock: {
             insufficient: 'Not enough available stock to issue/transfer.',
             countNoDiff: 'The stock count shows no difference from system stock.',
@@ -213,6 +221,7 @@ export default {
                 'File type not allowed: only jpg, jpeg, png, gif, webp images; product, banner and category also accept mp4, webm, mov videos (no SVG or renamed files).',
             /** HTTP 413/400 — backend limit: product/banner/category images/videos and post images 15MB per file, logo & avatar 2MB; 160MB per request. */
             tooLarge: 'The file exceeds the allowed size (brand logos and avatars max 2MB, other images/videos max 15MB).',
+            imageTooManyPixels: 'The image dimensions are too large (max 50 megapixels, 16,000px per side).',
         },
         rateLimit: {
             exceeded: 'Too many requests. Please try again in a few minutes.',

@@ -19,6 +19,7 @@ import ShiftListPage from './pages/shift/ShiftListPage'
 import OrderListPage from './pages/orders/OrderListPage'
 import PromotionListPage from './pages/promotion/PromotionListPage'
 import ReturnListPage from './pages/returns/ReturnListPage'
+import ReviewListPage from './pages/review/ReviewListPage'
 import BrandListPage from './pages/product/BrandListPage'
 import BankAccountPage from './pages/bank-account/BankAccountPage'
 import PostListPage from './pages/content/PostListPage'
@@ -80,6 +81,8 @@ export default function Router() {
                         <Route path="branch" element={<BranchListPage />} />
                         <Route path="audit-log" element={<AuditLogPage />} />
                         <Route path="promotions" element={<PromotionListPage />} />
+                        {/* `[ADMIN]` xem đánh giá chi nhánh mình; ẩn/hiện gate `[SUPER_ADMIN]` trong màn. */}
+                        <Route path="reviews" element={<ReviewListPage />} />
                     </Route>
 
                     {/* `[SUPER_ADMIN]` — mọi API ghi của /bank-account/* và /brand/*; ADMIN/STAFF gõ URL ⇒ 403. */}

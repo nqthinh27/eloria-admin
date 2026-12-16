@@ -4,6 +4,7 @@ import {
     Bell,
     Boxes,
     Clock,
+    MessageSquare,
     PackageMinus,
     ShoppingCart,
     TriangleAlert,
@@ -29,6 +30,7 @@ const SPECS: Record<string, IconSpec> = {
     [ENotificationType.PAYMENT_UNMATCHED]: { icon: TriangleAlert, tone: WARNING },
     [ENotificationType.LOW_STOCK]: { icon: PackageMinus, tone: WARNING },
     [ENotificationType.SHIFT_OPEN_TOO_LONG]: { icon: AlarmClock, tone: WARNING },
+    [ENotificationType.REVIEW_CREATED]: { icon: MessageSquare, tone: INFO },
 }
 
 /** Theo tiền tố khi `type` chưa khai riêng (`WAREHOUSE_*`, `STOCK_*`, `SHIFT_*`, `RETURN_*`). */

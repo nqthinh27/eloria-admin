@@ -24,6 +24,7 @@ export default {
         posts: 'Posts',
         banners: 'Home banners',
         aboutPage: 'About us',
+        reviews: 'Reviews',
         inventory: 'Inventory',
         promotions: 'Promotions',
     },

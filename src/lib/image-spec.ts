@@ -471,11 +471,11 @@ export function measureImageUrl(
  */
 export function resolveImageSrc(value: string): string {
     // Ảnh upload danh mục/thương hiệu (BE31) · bài viết/banner (P15) trả `/category/<file>` · `/brand/<file>`
-    // · `/post/<file>` · `/banner/<file>`, sản phẩm `/product/<file>`, avatar `/avatar/<file>` (đủ các thư mục
-    // `FileService.FOLDER_*`) — dạng đường dẫn gốc nhưng backend lưu, phải đi qua `/image`;
+    // · `/post/<file>` · `/banner/<file>`, sản phẩm `/product/<file>`, avatar `/avatar/<file>`, media đánh giá
+    // `/review/<file>` (đủ các thư mục `FileService.FOLDER_*`) — dạng đường dẫn gốc nhưng backend lưu, phải đi qua `/image`;
     // chỉ `/media/**` (seed storefront) mới dùng nguyên văn. So mẫu trên dạng đã chuẩn hoá ⇒ `product/x`,
     // `//product//x` cũng nhận ra là ảnh backend (không nhầm `//product/...` thành URL protocol-relative).
-    if (/^\/(category|brand|post|banner|product|avatar|about)\//.test(normalizeImagePath(value))) return apiImageUrl(value)
+    if (/^\/(category|brand|post|banner|product|avatar|about|review)\//.test(normalizeImagePath(value))) return apiImageUrl(value)
     if (/^(https?:)?\/\//i.test(value) || value.startsWith('data:') || value.startsWith('blob:') || value.startsWith('/')) return value
     return apiImageUrl(value)
 }

@@ -9,6 +9,7 @@ import {
     Landmark,
     LayoutGrid,
     LayoutDashboard,
+    MessageSquare,
     Newspaper,
     Package,
     Percent,
@@ -134,6 +135,8 @@ export const mainMenu: MenuGroupType[] = [
             { titleKey: 'menu.banners', url: '/banners', icon: GalleryHorizontal, minRole: ERole.SUPER_ADMIN },
             // Trang "Về chúng tôi" (backend P15.2) — 1 bản ghi, sửa trực tiếp.
             { titleKey: 'menu.aboutPage', url: '/about-page', icon: Info, minRole: ERole.SUPER_ADMIN },
+            // Đánh giá sản phẩm: đọc là `[ADMIN]` (chi nhánh mình), ẩn/hiện là `[SUPER_ADMIN]`.
+            { titleKey: 'menu.reviews', url: '/reviews', icon: MessageSquare, minRole: ERole.ADMIN },
         ],
     },
 ]

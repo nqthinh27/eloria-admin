@@ -169,6 +169,14 @@ export default {
             stockAlreadyReceived: 'Phiếu này đã nhận hàng vào kho.',
             conditionRequired: 'Phải chọn tình trạng (bán lại / hàng lỗi) cho mọi dòng hàng trả.',
         },
+        /** Đánh giá sản phẩm — subKey theo hợp đồng (phát ra ở luồng gửi đánh giá phía khách). */
+        review: {
+            notEligible: 'Đơn hàng chưa đủ điều kiện để đánh giá sản phẩm này.',
+            alreadyReviewed: 'Sản phẩm này đã được đánh giá trong đơn.',
+            tooManyFiles: 'Chỉ được đính kèm tối đa 5 ảnh hoặc video.',
+            videoTooLong: 'Video không được dài quá 10 giây.',
+            notExisted: 'Đánh giá không tồn tại.',
+        },
         stock: {
             insufficient: 'Không đủ tồn khả dụng để xuất/chuyển.',
             countNoDiff: 'Kiểm kê không có chênh lệch nào so với tồn hệ thống.',
@@ -236,6 +244,7 @@ export default {
                 'Định dạng file không được phép: chỉ nhận ảnh jpg, jpeg, png, gif, webp; riêng sản phẩm, banner, danh mục nhận thêm video mp4, webm, mov (không nhận SVG hay file đổi đuôi).',
             /** HTTP 413/400 — trần backend: ảnh/video sản phẩm/banner/danh mục, ảnh bài viết 15MB/file, logo & avatar 2MB/file; 160MB/request. */
             tooLarge: 'File vượt quá dung lượng cho phép (logo thương hiệu và ảnh đại diện tối đa 2MB, các ảnh/video khác tối đa 15MB).',
+            imageTooManyPixels: 'Ảnh có kích thước quá lớn (tối đa 50 megapixel, mỗi cạnh 16.000px).',
         },
         rateLimit: {
             exceeded: 'Thao tác quá nhanh, vui lòng thử lại sau ít phút.',

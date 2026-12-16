@@ -13,6 +13,8 @@ export const ENotificationRefType = {
     STOCK_ITEM: 'STOCK_ITEM',
     /** Phase 18c, chỉ SUPER_ADMIN — chưa có màn đích. */
     PAYMENT_TRANSACTION: 'PAYMENT_TRANSACTION',
+    /** `refId` là id đánh giá sản phẩm. */
+    REVIEW: 'REVIEW',
 } as const
 export type ENotificationRefType = (typeof ENotificationRefType)[keyof typeof ENotificationRefType]
 
@@ -88,5 +90,7 @@ export const ENotificationType = {
     LOW_STOCK: 'LOW_STOCK',
     /** Tiền về không khớp đơn nào — chỉ SUPER_ADMIN, `refType = PAYMENT_TRANSACTION`, chưa có màn đích. */
     PAYMENT_UNMATCHED: 'PAYMENT_UNMATCHED',
+    /** Khách vừa gửi đánh giá — SUPER_ADMIN + ADMIN chi nhánh của đơn. */
+    REVIEW_CREATED: 'REVIEW_CREATED',
 } as const
 export type ENotificationType = (typeof ENotificationType)[keyof typeof ENotificationType]

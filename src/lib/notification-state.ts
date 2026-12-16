@@ -175,6 +175,8 @@ export function notificationTarget(
             return `/shifts?open=${id}`
         case ENotificationRefType.RETURN_REQUEST:
             return `/returns?open=${id}`
+        case ENotificationRefType.REVIEW:
+            return `/reviews?open=${id}`
         case ENotificationRefType.STOCK_ITEM:
             return `/inventory?tab=stock&sku=${id}${branchId ? `&branch=${encodeURIComponent(branchId)}` : ''}`
         default:
